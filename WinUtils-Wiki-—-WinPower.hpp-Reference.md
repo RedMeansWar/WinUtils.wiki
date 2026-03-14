@@ -1,7 +1,3 @@
-# WinPower.hpp Reference
-
----
-
 # 🔴 DANGER — READ BEFORE USING THIS FILE
 
 **`WinPower.hpp` operates at the Windows security boundary.**
