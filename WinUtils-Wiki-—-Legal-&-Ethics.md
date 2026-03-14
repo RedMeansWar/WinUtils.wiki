@@ -207,4 +207,4 @@ The author accepts zero liability for any of the above.
 
 ---
 
-*[← Home](Home.md)*
+*[← Home](https://github.com/RedMeansWar/WinUtils/wiki)*
