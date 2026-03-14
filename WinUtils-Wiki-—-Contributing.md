@@ -120,4 +120,4 @@ Current sizes as of last update:
 
 ---
 
-*[← Home](Home.md)*
+*[← Home](https://github.com/RedMeansWar/WinUtils/wiki)*
