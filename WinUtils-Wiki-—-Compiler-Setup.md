@@ -1,7 +1,3 @@
-# Compiler Setup
-
----
-
 ## Requirements
 
 - Windows (Win32 API)
