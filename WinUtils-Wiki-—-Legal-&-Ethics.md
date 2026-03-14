@@ -1,3 +1,5 @@
+# Legal & Ethics
+
 > **This page is not optional reading. If you use `WinPower.hpp` or `WinKernel.hpp`, you have agreed to everything on this page.**
 
 ---
@@ -52,6 +54,14 @@ Delete the wrong key — or corrupt a critical system file by taking ownership a
 
 `EncryptDirectory` with a machine-specific key derived from `Board::GetMachineUUID()` means that if the machine changes hardware, or if the OS is reinstalled, **the UUID changes and the decryption key is gone.** The encrypted files become permanently unreadable.
 
+### 🔴 Unrestricted OS File Modification / Complete System Destruction
+
+**Caused by:** `Token::ImpersonateTrustedInstaller` + writing to wrong system files
+
+TrustedInstaller impersonation removes the last protection layer on OS files. Deleting or corrupting `ntdll.dll`, `kernel32.dll`, `winload.exe`, or any other file Windows needs to boot will result in a completely unbootable system. No error. No warning. No recovery without reinstall.
+
+This is the nuclear option. It exists to demonstrate how Windows security works, not to be used carelessly.
+
 ### 🔴 Silent Privilege Escalation and Account Compromise
 
 **Caused by:** `Token::StealFromProcess` + `Token::CreateProcessWithToken`
@@ -103,6 +113,102 @@ WinUtils contains code that is functionally identical to techniques found in:
 `Inject::InjectDLL` is used by both anti-cheat systems (to inject their monitoring module) and cheaters (to inject their cheat module). `Token::StealFromProcess` is used by both penetration testers (to demonstrate privilege escalation) and attackers (to escalate privilege). `Memory::Write` is used by both game trainers you run on your own PC and by malware that modifies other people's software without their knowledge.
 
 This library does not know which one you are. The disclaimer and this page are how the author documents intent and shifts legal responsibility to the user.
+
+
+
+---
+
+## Windows Privilege Hierarchy
+
+It helps to understand exactly where each part of this library sits in the Windows privilege model:
+
+```
+Ring -2  SMM (System Management Mode)
+         Firmware level — runs even when OS is powered off
+         Completely outside scope of this library
+
+Ring -1  Hypervisor (Hyper-V, VBS, Credential Guard)
+         Above the OS — Windows doesn't fully control this level
+         Completely outside scope of this library
+
+Ring 0   Kernel Mode
+         Your .sys driver via WinKernel.hpp
+         Can do anything the OS can do
+         Crashes here = immediate BSOD
+
+─────────────────────────────────────────────── (usermode boundary)
+
+Ring 3   TrustedInstaller          ← Token::GetTrustedInstallerToken()
+         Owns core OS files in System32 and WinSxS
+         Highest usermode privilege
+         Even SYSTEM cannot modify TI-owned files without impersonating TI
+
+         SYSTEM                    ← Token::StealFromProcessName("winlogon.exe")
+         NT AUTHORITY\SYSTEM
+         Can do almost anything in usermode
+         Spawned by the OS for services and kernel callbacks
+
+         Administrator (High IL)   ← Admin::ForceRunAsAdmin()
+         Elevated user processes
+         Can install software, modify most system settings
+
+         Standard User (Medium IL) ← Most applications run here
+         Limited system access
+         Cannot modify system files or most registry keys
+
+         Low Integrity             ← Browser sandboxes, some UWP apps
+         Very limited access
+
+         Untrusted                 ← Most restricted usermode level
+```
+
+This library covers **Ring 3 entirely** (Untrusted through TrustedInstaller)
+and the **usermode side of Ring 0** via kernel driver communication in `WinKernel.hpp`.
+
+The Ring -1 and Ring -2 levels are out of scope — they require firmware-level access
+that is beyond what any Windows application can reach through normal means.
+
+
+---
+
+## A Note On TrustedInstaller
+
+`Token::GetTrustedInstallerToken()`, `Token::ImpersonateTrustedInstaller()`, and related functions represent the highest privilege level achievable in Windows usermode. This warrants its own explanation.
+
+### What TrustedInstaller Is
+
+TrustedInstaller is not a user account. It is a Windows service (`TrustedInstaller.exe`) that owns the most sensitive files on the system — `C:\Windows\System32`, `C:\Windows\WinSxS`, and core OS components. Microsoft designed it as a security boundary that prevents even Administrator and SYSTEM from accidentally or maliciously modifying protected OS files. You can see it as the owner if you check the properties of files like `ntdll.dll` or `kernel32.dll`.
+
+### Why This Code Exists
+
+This is included as a **proof of concept** and an **educational demonstration** of how Windows privilege levels actually work. Specifically it demonstrates:
+
+- That the Windows security model has layers beyond just "Administrator" and "SYSTEM"
+- How service tokens work and why they are more powerful than user tokens in certain contexts
+- Why TrustedInstaller ownership is meaningful as a protection mechanism
+- How legitimate system tools (Windows Update, DISM, SFC) actually get write access to protected OS files — they use this exact mechanism
+
+This is **not a vulnerability**. Everything this code does uses documented, public Win32 API calls. Microsoft is aware that SYSTEM-level processes can obtain the TrustedInstaller token — it is the intended design.
+
+### Legitimate Uses
+
+- **System repair tools** — replacing corrupt OS files that Windows cannot repair itself
+- **OS modding and customization** — replacing system DLLs, patching binaries
+- **Security research** — understanding Windows file protection mechanisms
+- **Malware analysis** — understanding how malware achieves persistence in protected locations
+- **Windows internals education** — this is exactly the kind of thing you learn in a Windows internals course
+
+### The Risk
+
+**This is the single most dangerous capability in the entire library.**
+
+With TrustedInstaller impersonation you can write to, replace, or delete any file on the system. There are no more guardrails. Windows trusts TrustedInstaller completely.
+
+Deleting `ntdll.dll` or `kernel32.dll` from System32 while impersonating TrustedInstaller will make Windows immediately and completely unbootable. There is no recovery short of a reinstall or restoring from a backup. The files cannot be recovered from the Recycle Bin. Windows cannot repair them with SFC because the SFC database may also be affected.
+
+**Test this exclusively in a VM with a snapshot taken immediately before. Never on your main PC.**
+
+---
 
 ---
 
@@ -207,4 +313,4 @@ The author accepts zero liability for any of the above.
 
 ---
 
-*[← Home](https://github.com/RedMeansWar/WinUtils/wiki)*
+*[← Home](Home.md)*
