@@ -333,4 +333,4 @@ WMI::GetMACAddresses()  -> vector<string>
 
 ---
 
-*[[← Home](https://github.com/RedMeansWar/WinUtils/wiki) | [[WinKernel Reference →](https://claude.ai/chat/WinKernel.md)]
+*[[← Home](https://github.com/RedMeansWar/WinUtils/wiki) | [[WinKernel Reference →](https://github.com/RedMeansWar/WinUtils/wiki/WinUtils-Wiki-%E2%80%94-WinKernel.hpp-Reference)]
