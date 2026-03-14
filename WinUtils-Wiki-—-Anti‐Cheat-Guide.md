@@ -8,21 +8,21 @@ A production anti-cheat has three layers:
 
 ```
 ┌─────────────────────────────────────────┐
-│           Game Process (Ring 3)          │
+│           Game Process (Ring 3)         │
 │  WinKernel.hpp — AntiCheat::RunFullScan │
 │  WinPower.hpp  — AntiDebug, Memory      │
 │  WinUtils.hpp  — Encrypt (asset prot.)  │
 └───────────────┬─────────────────────────┘
                 │ DeviceIoControl (IOCTL)
 ┌───────────────▼─────────────────────────┐
-│        Your .sys Driver (Ring 0)         │
+│        Your .sys Driver (Ring 0)        │
 │  Process/image load callbacks           │
 │  Memory access monitoring               │
 │  Kernel-level module validation         │
 └─────────────────────────────────────────┘
                 │ Reports to
 ┌───────────────▼─────────────────────────┐
-│         Backend Server (optional)        │
+│         Backend Server (optional)       │
 │  Ban decisions, telemetry, logging      │
 └─────────────────────────────────────────┘
 ```
