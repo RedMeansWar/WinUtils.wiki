@@ -313,4 +313,4 @@ void GameUpdate(double deltaTime) {
 
 ---
 
-*[← VM Testing Guide](VM-Testing-Guide.md) | [Home →](Home.md)*
+*[← VM Testing Guide](https://github.com/RedMeansWar/WinUtils/wiki/WinUtils-Wiki-%E2%80%94-Anti%E2%80%90Cheat-Guide) | [Home →](https://github.com/RedMeansWar/WinUtils/wiki)*
