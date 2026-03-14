@@ -1,5 +1,3 @@
-> **Copyright (c) 2026 RedMeansWar** — MIT License
-
 Welcome to the WinUtils wiki. This library is a header-only Windows utility SDK for C++17 covering everything from basic dialogs and file I/O to kernel driver communication and anti-cheat systems.
 
 ---
@@ -96,5 +94,7 @@ WinUtils/
 ```
 
 ---
+
+> **Copyright (c) 2026 RedMeansWar** — MIT License
 
 *For bugs, questions, or contributions see [Contributing](Contributing.md).*
