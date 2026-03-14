@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Legal &amp; Ethics</h1>
+<!--StartFragment--><html><head></head><body>
 <blockquote>
 <p><strong>This page is not optional reading. If you use <code>WinPower.hpp</code> or <code>WinKernel.hpp</code>, you have agreed to everything on this page.</strong></p>
 </blockquote>
