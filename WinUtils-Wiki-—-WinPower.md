@@ -15,8 +15,8 @@ Functions in this file can:
 - **Permanently corrupt data** if ACL or memory operations target the wrong address
 
 **Before using any function in this file:**
-1. Read the [[Legal & Ethics](https://claude.ai/chat/Legal-and-Ethics.md)](Legal-and-Ethics.md) page
-2. Test in a VM with snapshots — see [[VM Testing Guide](https://claude.ai/chat/VM-Testing-Guide.md)](VM-Testing-Guide.md)
+1. Read the [Legal & Ethics](https://github.com/RedMeansWar/WinUtils/wiki/WinUtils-Wiki-%E2%80%94-Legal-&-Ethics) page
+2. Test in a VM with snapshots — see [VM Testing Guide](https://github.com/RedMeansWar/WinUtils/wiki/WinUtils-Wiki-%E2%80%94-VM-Testing-Guide)
 3. Understand exactly what the function does before calling it
 4. Never run untested `WinPower` code on your main PC
 
@@ -164,7 +164,7 @@ ProcessCtrl::SetAffinity(pid, 0b0011)  // pin to cores 0 and 1
 
 > 🔴 **THE MOST DANGEROUS CAPABILITY IN THIS LIBRARY.**
 > TrustedInstaller owns core Windows OS files. Impersonating it gives unrestricted write access to everything.
-> See [[Legal & Ethics — TrustedInstaller](https://claude.ai/chat/Legal-and-Ethics.md)](Legal-and-Ethics.md) before using these.
+> See [[Legal & Ethics — TrustedInstaller](https://github.com/RedMeansWar/WinUtils/wiki/WinUtils-Wiki-%E2%80%94-Legal-&-Ethics)] before using these.
 > **VM + snapshot required. Never on your main PC.**
 
 ```cpp
@@ -291,7 +291,7 @@ AntiDebug::TriggerIfDebugged(
 
 > 🔴 **FLAGGED BY ALL ANTIVIRUS PRODUCTS.** Research/personal use only.
 > Only inject into processes you own or are explicitly authorized to modify.
-> See [[Legal & Ethics](https://claude.ai/chat/Legal-and-Ethics.md)](Legal-and-Ethics.md).
+> See [Legal & Ethics](https://github.com/RedMeansWar/WinUtils/wiki/WinUtils-Wiki-%E2%80%94-Legal-&-Ethics).
 
 ```cpp
 // Classic LoadLibrary injection — spawns a new remote thread
@@ -333,4 +333,4 @@ WMI::GetMACAddresses()  -> vector<string>
 
 ---
 
-*[[← Home](https://claude.ai/chat/Home.md)](Home.md) | [[WinKernel Reference →](https://claude.ai/chat/WinKernel.md)](WinKernel.md)*
+*[[← Home](https://github.com/RedMeansWar/WinUtils/wiki) | [[WinKernel Reference →](https://claude.ai/chat/WinKernel.md)]
