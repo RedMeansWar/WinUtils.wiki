@@ -176,4 +176,4 @@ This significantly reduces compile times since the Win32 headers are large.
 
 ---
 
-*[[← Home](https://claude.ai/chat/Home.md)](Home.md)*
+*[[← Home](https://github.com/RedMeansWar/WinUtils/wiki)]*
