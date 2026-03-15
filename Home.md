@@ -22,7 +22,7 @@ Before you include a single header, understand what you are working with:
 - Be flagged and quarantined by antivirus software
 - Result in legal consequences if used on systems you don't own
 
-**See the [Legal & Ethics](Legal-and-Ethics.md) page before using `WinPower.hpp` or `WinKernel.hpp`.**
+**See the [Legal & Ethics](https://github.com/RedMeansWar/WinUtils/wiki/WinUtils-Wiki-%E2%80%94-Legal-&-Ethics) page before using `WinPower.hpp` or `WinKernel.hpp`.**
 
 ---
 
@@ -47,7 +47,7 @@ It started as a general utility helper and grew into something that covers:
 
 int main() {
     WinUtils::Dialog::Message("Hello from WinUtils!");
-    WinUtils::File::Create("test.txt", "Just Monika.");
+    WinUtils::File::Create("test.txt", "Hello World.");
     WinUtils::Process::OpenURL("https://github.com");
 }
 ```
@@ -97,4 +97,4 @@ WinUtils/
 
 > **Copyright (c) 2026 RedMeansWar** — MIT License
 
-*For bugs, questions, or contributions see [Contributing](Contributing.md).*
+*For bugs, questions, or contributions see [Contributing](https://github.com/RedMeansWar/WinUtils/wiki/WinUtils-Wiki-%E2%80%94-Contributing).*
