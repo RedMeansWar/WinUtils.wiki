@@ -68,7 +68,7 @@ For the full feature set:
 | Page | Contents |
 |------|----------|
 | [Compiler Setup](Compiler-Setup.md) | MSVC/MinGW flags, known errors and fixes |
-| [Legal & Ethics](Legal-and-Ethics.md) | Authorized use policy, disclaimer, who this is for |
+| [Legal & Ethics](https://github.com/RedMeansWar/WinUtils/wiki/WinUtils-Wiki-%E2%80%94-Legal-&-Ethics) | Authorized use policy, disclaimer, who this is for |
 | [WinUtils Reference](WinUtils.md) | All 24 namespaces in WinUtils.hpp |
 | [WinHardware Reference](WinHardware.md) | CPU, GPU, RAM, disk, monitor, network, sensors |
 | [WinExtra Reference](WinExtra.md) | Mutex, pipes, event log, firewall, scheduler, theme, power |
